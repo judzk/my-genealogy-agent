@@ -37,6 +37,13 @@ Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à
 
 Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni](../template/.claude/skills/site-modele/SKILL.md).
 
+## Chercher dans RetroNews
+
+- **Partir de la plus petite commune connue.** Chercher le nom avec elle : les résultats sont moins nombreux et plus utiles qu'avec une ville, où les homonymes dominent.
+- **Penser à la presse locale.** Un journal consulté donnait aussi, commune par commune, les tirages au sort, les conseils de révision, les prix agricoles et les annonces.
+- **Regarder aussi l'après-guerre.** Un titre local de cette période y a été trouvé, avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
+- **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
+
 ## Ce qui est consultable
 
 En France, l'accès direct aux actes de naissance et de mariage de moins de 75 ans est restreint ([CNIL](https://cnil.fr/fr/les-fichiers-detat-civil)). D'après les notes du projet, ce délai peut être ramené à 25 ans après le décès de la personne, et les actes de décès sont communicables sans délai. Ces deux derniers points n'ont pas été vérifiés dans le texte officiel : consultez la règle en vigueur sur Légifrance ou auprès du service d'archives.
