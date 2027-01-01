@@ -9,7 +9,7 @@ Ces remarques viennent de l'usage, à un moment donné. Les accès et les condit
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
 | FamilySearch | Registres numérisés et index | Compte gratuit. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
-| RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots au plus, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
+| RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
 | Archives nationales | Instruments de recherche | Certaines copies sont payantes |
 | Légifrance / Journal officiel | Textes officiels | Contrôle anti-robot sur les PDF : l'humain les télécharge |
@@ -42,6 +42,7 @@ Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni
 - **Partir de la plus petite commune connue.** Chercher le nom avec elle : les résultats sont moins nombreux et plus utiles qu'avec une ville, où les homonymes dominent.
 - **Penser à la presse locale.** Un journal consulté donnait aussi, commune par commune, les tirages au sort, les conseils de révision, les prix agricoles et les annonces.
 - **Regarder aussi l'après-guerre.** Un titre local de cette période y a été trouvé, avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
+- **Penser aux médailles du Journal officiel.** Au début du XXe siècle, les listes de médailles d'honneur des sapeurs-pompiers nomment de simples villageois, avec prénom, grade et commune, classés par département. Recherche qui a marché : « sapeur », la commune et « subdivision ». La raison de la médaille est dans l'arrêté en tête de liste, parfois des dizaines de pages avant. Sans âge ni métier, l'identité reste une hypothèse à confirmer par un acte ou un recensement.
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
 
 ## Ce qui est consultable
