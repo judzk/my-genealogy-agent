@@ -9,14 +9,13 @@ Ces remarques viennent de l'usage, à un moment donné. Les accès et les condit
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
 | FamilySearch | Registres numérisés et index | Compte gratuit. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
-| RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes. Lire l'image, pas le texte automatique |
+| RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots au plus, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
+| Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
 | Archives nationales | Instruments de recherche | Certaines copies sont payantes |
 | Légifrance / Journal officiel | Textes officiels | Contrôle anti-robot sur les PDF : l'humain les télécharge |
 | Geneanet, Filae | Pistes | Remonter toujours à l'acte |
 | geo.api.gouv.fr | Coordonnées des communes | À préférer à la mémoire de l'agent |
 | [FranceArchives](https://francearchives.gouv.fr/article/37865/) | Débuter, trouver le bon service | Voir aussi la [liste de l'état civil numérisé](https://francearchives.gouv.fr/38170/) |
-
-Gallica n'a pas été évalué.
 
 ## Archives départementales
 
