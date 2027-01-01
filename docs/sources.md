@@ -41,8 +41,9 @@ Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni
 ## Chercher dans RetroNews
 
 - **Partir de la plus petite commune connue.** Chercher le nom avec elle : les résultats sont moins nombreux et plus utiles qu'avec une ville, où les homonymes dominent.
-- **Penser à la presse d'arrondissement.** Elle donne aussi, commune par commune, les tirages au sort, les conseils de révision, les prix agricoles et les annonces.
-- **La collection ne s'arrête pas en 1951.** On y trouve aussi de la presse locale plus récente, parfois avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
+- **Penser à la presse locale.** Un journal consulté donnait aussi, commune par commune, les tirages au sort, les conseils de révision, les prix agricoles et les annonces.
+- **Regarder aussi l'après-guerre.** Un titre local de cette période y a été trouvé, avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
+- **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
 
 ## Ce qui est consultable
 
