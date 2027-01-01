@@ -17,6 +17,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - Dates converties trop vite, ou prises dans la table au lieu de l'acte.
 - Acte voisin transcrit à la place du bon.
 - Lecture présentée comme sûre alors qu'elle ne l'était pas.
+- Guillemets de répétition d'un recensement recopiés sans les expliquer : le métier et l'employeur d'une personne sont passés inaperçus. La règle qui en découle (voir [Méthode](methode.md#lire-et-transcrire)) est nouvelle, pas encore éprouvée.
 
 ### Affirmations
 
