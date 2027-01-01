@@ -64,6 +64,8 @@ Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni
 
 ## Hors de France
 
+Pour la Pologne, voir la [fiche dédiée](pologne.md), tirée de l'usage.
+
 Le projet [arbol-genealogico](https://github.com/zenekax/arbol-genealogico) propose des guides, en espagnol, pour l'[Italie](https://github.com/zenekax/arbol-genealogico/blob/main/arbol-genealogico/references/italia.md) et l'[Argentine](https://github.com/zenekax/arbol-genealogico/blob/main/arbol-genealogico/references/argentina.md). Nous ne les avons pas essayés.
 
 ## Ce qui est consultable
