@@ -14,6 +14,9 @@ const TYPES = {
 };
 const DATE = /^[~<>]?\d{4}(-\d{2}(-\d{2})?)?$/;
 
+// Lower case without accents, to compare texts.
+const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 function load() {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(dataFile, 'utf8'), context);
@@ -139,7 +142,9 @@ function plausibility(data) {
   };
   const life = (p) => {
     const birth = merged(p, ['birth']);
-    return { birth: birth[1] === Infinity ? merged(p, ['baptism']) : birth, death: merged(p, ['death']) };
+    const dated = (type) => (p.events || []).some((e) => e.type === type && e.date);
+    // Parish registers often give the baptism and the burial only.
+    return { birth: birth[1] === Infinity ? merged(p, ['baptism']) : birth, death: merged(p, [dated('death') ? 'death' : 'burial']) };
   };
   // Shortest and longest possible time from a to b.
   const gap = (a, b) => [b[0] - a[1], b[1] - a[0]];
@@ -157,6 +162,8 @@ function plausibility(data) {
       else if (e.type === 'marriage' && age[1] < 15) warnings.push(`${label} : marié avant 15 ans`);
       if (e.type === 'marriage' && age[0] > 75) warnings.push(`${label} : marié après 75 ans`);
       if (gap(death, when)[0] > 0) warnings.push(`${label} : après son décès`);
+      const spouse = e.type === 'marriage' && persons.get(e.spouse);
+      if (spouse && !(spouse.events || []).some((x) => x.type === 'marriage' && x.spouse === p.id)) warnings.push(`${label} : absent chez ${spouse.id} ${spouse.surname} ${spouse.given}`);
     }
     for (const [role, name, young, old, late] of [['father', 'père', 15, 75, 0.85], ['mother', 'mère', 14, 50, 0]]) {
       const parent = persons.get(p[role]?.id);
@@ -166,6 +173,19 @@ function plausibility(data) {
       if (age[0] > old) warnings.push(`${label} trop âgé(e) (plus de ${old} ans)`);
       if (gap(other.death, birth)[0] > late) warnings.push(`${label} mort(e) avant la naissance`);
     }
+  }
+
+  // Same name and compatible birth dates: maybe one person entered twice. Undated births are skipped, to avoid noise.
+  const namesakes = new Map();
+  for (const p of data.persons) {
+    const { birth } = life(p);
+    if (!p.surname || !p.given || !birth.every(Number.isFinite)) continue;
+    const key = plain(`${p.surname}|${p.given}`);
+    const others = namesakes.get(key) || [];
+    for (const o of others) {
+      if (birth[0] < o.birth[1] && o.birth[0] < birth[1]) warnings.push(`${o.id} et ${p.id} ${p.surname} ${p.given} : même nom et naissance compatible, doublon possible`);
+    }
+    namesakes.set(key, [...others, { id: p.id, birth }]);
   }
   return warnings;
 }
@@ -214,7 +234,6 @@ function docs(data) {
 
 // Lists the registers already used, with their link, so that a known one is never searched again.
 function registers(data, text = '') {
-  const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const rows = new Map();
   for (const s of data.sources) {
     if (s.kind !== 'record' || !s.url || !s.callNumber) continue;

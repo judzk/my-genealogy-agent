@@ -14,7 +14,7 @@ description: Lire, transcrire, citer et enregistrer un acte d'état civil ou par
    - Avec image : si elle est assemblée à partir de plusieurs captures, la regarder en entier : aucune ligne ne doit manquer.
 6. **Saisir** avec `node tools/apply.mjs` la source (dépôt, cote, vue, lien stable, fichier, transcription), puis chaque affirmation avec son niveau et sa source. `check` ne rattrape pas ces oublis :
    - chercher d'abord si la personne existe déjà ;
-   - un mariage s'enregistre chez les **deux** époux ;
+   - un mariage s'enregistre chez les **deux** époux, avec `spouse` (un oubli est signalé seulement si `spouse` est rempli d'un côté) ;
    - versions contradictoires : un événement par version ;
    - personne vivante : écrire `living: true`.
 7. **Contrôler** : `node tools/data.mjs check`. Corriger les erreurs ; examiner les invraisemblances sans les effacer, car un acte peut surprendre et être vrai.
