@@ -33,6 +33,24 @@ test('the fictional family is valid and its documents are generated', (t) => {
   assert.match(run('data.mjs', 'registers', 'fictif').stdout, /1 registre/);
 });
 
+test('ancestors above a hypothetical filiation are marked as uncertain', (t) => {
+  const { root, run, edit } = project(t);
+  const result = edit(`const add = (sosa, given, sex) => addPerson({ sosa: [sosa], surname: 'FICTIF', given, sex, nameSources: ['S1'] });
+    const link = (id) => ({ id, level: 'proven', sources: ['S1'] });
+    P('I2').father = link(add(4, 'Zéphyr', 'M'));
+    const father = add(6, 'Yves', 'M');
+    P('I3').father = link(father);
+    P(father).father = link(add(12, 'Xavier', 'M'));`);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(run('data.mjs', 'docs').status, 0);
+  const text = fs.readFileSync(path.join(root, 'docs', 'ancetres.md'), 'utf8');
+  const row = (name) => text.split('\n').find((line) => line.startsWith('|') && line.includes(name));
+  for (const name of ['Yves', 'Xavier']) assert.match(row(name), /lignée incertaine depuis 3(?!\d)/);
+  // The hypothetical link itself and the other branch are not marked.
+  for (const name of ['Anne', 'Zéphyr', 'Paul']) assert.doesNotMatch(row(name), /lignée incertaine/);
+  assert.match(text, /\(2 lignes\)/);
+});
+
 test('a valid edit is saved after a backup', (t) => {
   const { root, data, edit } = project(t);
   const result = edit("event('I1', { type: 'occupation', text: 'Horloger.', level: 'testimony', sources: ['S2'] });");

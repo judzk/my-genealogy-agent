@@ -1,13 +1,30 @@
 # Sources
 
-Ces remarques viennent de l'usage, à un moment donné. Les accès et les conditions changent : **lisez les conditions de chaque site avant d'y faire travailler un agent, et arrêtez-vous si elles l'excluent.** Ce document n'est pas un avis juridique.
+Ces remarques viennent de l'usage, à un moment donné. Les accès et les conditions changent : **lisez les conditions de chaque site avant d'y faire travailler un agent.** Si elles limitent les outils automatiques, c'est à vous de [choisir](#quand-les-conditions-limitent-les-outils-automatiques). Ce document n'est pas un avis juridique.
+
+## Quand les conditions limitent les outils automatiques
+
+L'agent s'arrête, résume ce que disent les conditions, avec le lien et leur date, puis vous demande de choisir :
+
+- **les suivre strictement** : l'agent ne fait pas ce qu'elles interdisent, et vous le faites à la main si c'est permis ;
+- **accepter le risque** : l'agent continue, et vous assumez les conséquences, par exemple la perte de l'accès au site. Accepter le risque ne rend pas l'usage permis.
+
+Il note votre réponse dans le skill du site, avec la date, et ne repose pas la question, sauf si les conditions changent. Le choix vaut pour un seul site.
+
+Il ne couvre jamais :
+
+- la publication du contenu ;
+- le contournement d'une protection ou d'un contrôle anti-robot ;
+- l'aspiration d'un registre entier.
+
+**Exemple : FamilySearch.** Ses [conditions](https://www.familysearch.org/en/legal/terms) (version du 1er septembre 2023, lue le 1er janvier 2027) autorisent à consulter, télécharger et imprimer pour un usage personnel et non commercial. Sans accord écrit, elles interdisent d'utiliser un logiciel pour télécharger en masse ou extraire le contenu, et de le republier. Le site peut suspendre ou retirer l'accès. L'IA n'y est pas mentionnée : ce silence ne vaut pas autorisation.
 
 ## Services nationaux français
 
 | Service | Utile pour | À savoir |
 |---|---|---|
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
-| FamilySearch | Registres numérisés et index | Compte gratuit. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
+| FamilySearch | Registres numérisés et index | Compte gratuit. Conditions qui limitent les logiciels : voir l'exemple ci-dessus. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
 | RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
@@ -19,7 +36,7 @@ Ces remarques viennent de l'usage, à un moment donné. Les accès et les condit
 
 ## Archives départementales
 
-Il n'y a pas de portail unique : voir les [fiches des sites déjà essayés](archives-departementales.md). D'un site à l'autre, vous pouvez rencontrer une licence à accepter, un refus des robots ou une page de vérification. Dans tous ces cas, l'agent s'arrête et vous laisse décider. Ouvrir le site dans votre navigateur ne rend pas permis un usage que ses conditions interdisent.
+Il n'y a pas de portail unique : voir les [fiches des sites déjà essayés](archives-departementales.md). D'un site à l'autre, vous pouvez rencontrer une licence à accepter, un refus des robots ou une page de vérification. Dans tous ces cas, l'agent s'arrête et vous laisse la main. Un refus des robots ou une page de vérification ne se contourne pas. Ouvrir le site dans votre navigateur ne rend pas permis un usage que ses conditions interdisent.
 
 Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à des lacunes : registres détruits ou non numérisés.
 
@@ -44,6 +61,10 @@ Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni
 - **Regarder aussi l'après-guerre.** Un titre local de cette période y a été trouvé, avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
 - **Penser aux médailles du Journal officiel.** Au début du XXe siècle, les listes de médailles d'honneur des sapeurs-pompiers nomment de simples villageois, avec prénom, grade et commune, classés par département. Recherche qui a marché : « sapeur », la commune et « subdivision ». La raison de la médaille est dans l'arrêté en tête de liste, parfois des dizaines de pages avant. Sans âge ni métier, l'identité reste une hypothèse à confirmer par un acte ou un recensement.
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
+
+## Hors de France
+
+Le projet [arbol-genealogico](https://github.com/zenekax/arbol-genealogico) propose des guides, en espagnol, pour l'[Italie](https://github.com/zenekax/arbol-genealogico/blob/main/arbol-genealogico/references/italia.md) et l'[Argentine](https://github.com/zenekax/arbol-genealogico/blob/main/arbol-genealogico/references/argentina.md). Nous ne les avons pas essayés.
 
 ## Ce qui est consultable
 

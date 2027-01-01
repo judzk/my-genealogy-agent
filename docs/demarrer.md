@@ -1,5 +1,7 @@
 # Démarrer
 
+Pour essayer sans rien installer, voir la [version courte](version-courte.md).
+
 ## Ce qu'il faut
 
 - Un agent capable de lire des fichiers et des images. Le modèle est écrit pour Claude Code (`CLAUDE.md`, skills, sous-agent).
@@ -19,7 +21,7 @@ Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents g�
 
 ## Avant la première session
 
-Parlez à votre famille. Notez ce que chacun sait, en indiquant qui l'a dit et quand : ce sont des témoignages, donc des sources. Dans le projet d'origine, les proches ont corrigé des erreurs qu'aucun acte en ligne n'aurait montrées.
+Parlez à votre famille. Notez ce que chacun sait, en indiquant qui l'a dit et quand : ce sont des témoignages, donc des sources. Posez la question [avant de montrer un nom ou une réponse possible](methode.md#interroger-la-famille). Dans le projet d'origine, les proches ont corrigé des erreurs qu'aucun acte en ligne n'aurait montrées.
 
 Déposez vos documents (livret de famille, photos, actes) dans `Sources/_A-trier/`.
 
@@ -38,6 +40,7 @@ En fin de session, demandez un bilan (skill `bilan`). Il sert à ne pas refaire 
 | L'agent | Vous |
 |---|---|
 | Cherche, lit, transcrit, cite | Vous connectez et acceptez les conditions des sites |
+| Résume les conditions qui limitent les outils automatiques | Choisissez, site par site, de les suivre strictement ou d'accepter le risque |
 | Signale les doutes et contradictions | Confirmez les identités récentes auprès de la famille |
 | Prépare les courriers | Relisez et envoyez |
 | Signale un sujet délicat | Décidez s'il doit être écrit |

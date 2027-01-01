@@ -9,6 +9,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Un nom et un lieu qui collent ne font pas une filiation.** Une parenté retenue ainsi a été démentie par la famille. « La seule famille de ce nom au village » reste une hypothèse.
 - **Regarder ce qui se passe après.** Un décès a failli être rattaché à une personne qui avait encore des enfants ensuite, et un baptême à un ancêtre alors que l'enfant était mort jeune.
 - **Un « oncle » peut l'être par alliance.** N'en déduisez pas le nom de la mère.
+- **Un lien prouvé au-dessus d'une hypothèse reste incertain.** Des centaines de liens étaient dans ce cas sans que rien ne le signale. Le document généré le marque maintenant.
 
 ### Lecture
 
@@ -38,6 +39,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Un skill par site d'archives.** La session suivante ne redécouvre pas le fonctionnement du site.
 - **Noter les recherches vides.**
 - **Interroger la famille tôt.**
+- **Chercher les actes des frères et sœurs** quand celui de l'ancêtre est introuvable.
 - **La relecture à l'aveugle.** Sur environ 750 actes, elle a corrigé des noms de témoins, des jours, des âges et des lieux, sans relever d'erreur de filiation. Cela **ne prouve pas** qu'il n'y en a aucune : le relecteur est aussi une IA, aucun paléographe n'a contrôlé, et l'une des premières séries n'était pas vraiment aveugle.
 
 ## Ce qui a moins bien marché
@@ -50,6 +52,8 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 ## À l'essai
 
 - **Noter au fil de l'eau ce qui mérite d'être partagé.** Le projet privé tient un fichier d'améliorations de méthode et d'outils, écrites sans donnée familiale dès le départ, au lieu de tout nettoyer à la fin. C'est une pratique nouvelle, pas encore éprouvée. Le fichier reste privé, et chaque ajout est relu avant publication.
+- **Interroger sans souffler la réponse**, transcrire avant de comparer au nom attendu, préciser la sorte de recherche vide, et écrire toujours ce qui ne colle pas (voir [Méthode](methode.md)). Ces règles viennent d'être ajoutées.
+- **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
 
 ## Les limites des agents
 

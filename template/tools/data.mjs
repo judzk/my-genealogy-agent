@@ -208,16 +208,25 @@ function docs(data) {
     .join(' / ');
   const rows = data.persons.flatMap((p) => (p.sosa || []).map((n) => [n, p])).sort((a, b) => a[0] - b[0]);
   const childLink = (n) => data.persons.find((c) => c.sosa?.includes(Math.floor(n / 2)))?.[n % 2 ? 'mother' : 'father'];
+  // A line is worth its weakest link: first hypothetical filiation met going up to n, n excluded.
+  const weakLink = (n) => {
+    for (let g = Math.floor(Math.log2(n)) - 1; g > 0; g--) if (childLink(n >> g)?.level === 'hypothesis') return n >> g;
+    return 0;
+  };
+  const weak = new Map(rows.map(([n]) => [n, weakLink(n)]));
+  const uncertain = [...weak.values()].filter(Boolean).length;
 
   const roots = data.persons.filter((p) => p.sosa?.includes(1)).map((p) => p.given.split(/[\s,]+/)[0]).join(' et ') || 'point de départ';
-  let out = `${HEADER}# Ancêtres\n\nNumérotation Sosa : ${roots} = 1, le père de N = 2N, la mère de N = 2N+1.\nLe nombre entre crochets est la génération.\n\n`;
+  let out = `${HEADER}# Ancêtres\n\nNumérotation Sosa : ${roots} = 1, le père de N = 2N, la mère de N = 2N+1.\nLe nombre entre crochets est la génération.\n`;
+  if (uncertain) out += `« Lignée incertaine depuis N » : la filiation de N est une hypothèse, donc tout ce qui est au-dessus l'est aussi, même avec des actes sûrs (${uncertain} lignes).\n`;
+  out += '\n';
   out += '| Sosa | Nom | Naissance / baptême | Mariage | Décès / inhumation | Métiers | Lien avec l\'enfant |\n|---|---|---|---|---|---|---|\n';
   for (const [n, p] of rows) {
     const link = n > 1 && childLink(n);
     const name = `**${p.surname || '[nom de naissance inconnu]'}** ${p.given}${p.variants?.length ? ` (var. ${p.variants.join(', ')})` : ''} (${LEVELS[p.nameLevel]}, ${p.nameSources.join(', ')})`;
     out += `| ${n} [${Math.floor(Math.log2(n)) + 1}] | ${[
       name, facts(p, ['birth', 'baptism']), facts(p, ['marriage']), facts(p, ['death', 'burial']), facts(p, ['occupation']),
-      link ? `${LEVELS[link.level]}, ${link.sources.join(', ')}` : '',
+      link ? `${LEVELS[link.level]}, ${link.sources.join(', ')}${weak.get(n) ? ` ; lignée incertaine depuis ${weak.get(n)}` : ''}` : '',
     ].map(cell).join(' | ')} |\n`;
   }
   const others = data.persons.filter((p) => !p.sosa?.length);

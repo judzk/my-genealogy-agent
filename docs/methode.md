@@ -14,11 +14,15 @@ Le niveau s'attache à **chaque affirmation**, pas à la personne. On peut avoir
 
 Un arbre en ligne est une piste, jamais une preuve : les arbres se recopient entre eux. Il faut remonter à l'acte.
 
+### Une lignée vaut son lien le plus faible
+
+Si la filiation d'un ancêtre est une hypothèse, tous ceux qui sont au-dessus de lui sont incertains **en tant qu'ancêtres**, même si chacun de leurs actes est sûr. Dans le projet d'origine, des centaines de liens « prouvés » se trouvaient au-dessus d'une hypothèse, sans aucun avertissement. Le document généré `docs/ancetres.md` l'indique maintenant : « lignée incertaine depuis N ».
+
 ### Exemple
 
 L'acte de décès de Jean MODÈLE, à Villefictive, le dit fils de Paul MODÈLE et d'Anne EXEMPLE. La filiation est prouvée.
 
-On trouve aussi la naissance d'un Jean MODÈLE à Villefictive, mais rien ne la relie à cet acte, et un cousin du même nom est né deux ans plus tard. Cette naissance reste une hypothèse. On note les deux candidats et ce qui permettrait de trancher.
+On trouve aussi la naissance d'un Jean MODÈLE à Villefictive, mais rien ne la relie à cet acte, et un cousin du même nom est né deux ans plus tard. Cette naissance reste une hypothèse. On note les deux candidats, ce qui ne colle pas et l'acte qui permettrait de trancher.
 
 ## Le déroulé d'une recherche
 
@@ -37,6 +41,26 @@ On trouve aussi la naissance d'un Jean MODÈLE à Villefictive, mais rien ne la 
 
 Une piste bloquée se note, et on passe à la suivante. Le numérique d'abord, les courriers ensuite.
 
+### Si l'acte est introuvable
+
+Cherchez ceux des frères et sœurs : ils nomment en principe les mêmes parents, et peuvent donner un âge ou un village qui manque. Vérifiez qu'il s'agit bien de la même fratrie, et non d'homonymes ou de demi-frères et demi-sœurs.
+
+### Si la recherche est vide
+
+« Rien trouvé » ne suffit pas. Notez ce qui s'est passé :
+
+- lu en entier, l'acte n'y est pas ;
+- lu en partie, par exemple la première page de résultats seulement ;
+- pas en ligne ;
+- accès restreint ;
+- erreur du site : à refaire un autre jour.
+
+Seul le premier cas permet d'écarter un registre, et encore, sous réserve d'une mauvaise lecture. Avant d'écrire « rien » pour un moteur de recherche, refaites une recherche dont vous connaissez le résultat : si elle échoue aussi, le problème vient de l'outil.
+
+## Interroger la famille
+
+Posez la question **avant** de montrer un nom, une légende ou une réponse possible : « Qui est sur cette photo ? », et non « Est-ce que c'est Paul ? ». Un nom reconnu après avoir été montré est un souvenir suggéré. Notez-le comme tel : il vaut moins qu'un nom donné spontanément.
+
 ## Garder une copie ou seulement la référence
 
 C'est à vous de choisir. L'agent pose la question une fois, avant d'enregistrer le premier document, et note la réponse dans `CLAUDE.md`.
@@ -54,6 +78,7 @@ Le projet d'origine demandait de garder une copie de chaque acte lu, après avoi
 ## Lire et transcrire
 
 - Transcrire fidèlement. Marquer `[illisible]` ou `[incertain : Modèle / Modelle]` dès la première lecture.
+- Si vous connaissez déjà le nom attendu, transcrire d'abord, comparer ensuite. Sinon, on lit ce qu'on espère lire.
 - Contrôler chaque nom propre avec les signatures, la marge et, si possible, un second acte.
 - Écrire la date telle qu'elle est en toutes lettres avant de la convertir en chiffres.
 - Garder les variantes d'orthographe. Désigner les femmes par leur nom de naissance.
@@ -74,7 +99,7 @@ Garder les deux versions, chacune avec sa source, et prévenir l'humain. L'acte 
 | Situation | Décision |
 |---|---|
 | Identité établie | Garder, avec source et transcription |
-| Identité probable, homonyme possible | Hypothèse, en disant ce qui manque |
+| Identité probable, homonyme possible | Hypothèse, en disant ce qui ne colle pas et quel acte permettrait de trancher |
 | Contredit l'arbre | Garder les deux versions et prévenir |
 | Contexte (village, métier, régiment) | Garder s'il éclaire une personne précise à une date précise |
 | Recherche vide, homonyme écarté | Une ligne dans « Déjà cherché » |
