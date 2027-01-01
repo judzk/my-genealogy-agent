@@ -43,7 +43,8 @@ Les règles communes sont dans [Sources](sources.md) : lire les conditions, s'ar
 
 - **Conditions** : le § 7 du règlement (texte polonais consulté le 1er janvier 2027) permet de lire, de citer et de mettre un lien, y compris avec un agent IA, mais pas plus vite qu'un humain.
 - **Interdit** : le téléchargement en série ou systématique, même étalé dans le temps ou réparti entre plusieurs personnes, le contournement des limites, et l'usage des images pour entraîner une IA ou constituer un jeu de données. Au-delà, il faut un accord écrit de la fondation.
-- **En pratique** : partir d'un acte ou d'une période précise, une vue à la fois, sans script ni agents en parallèle. Le règlement demande à un agent chargé de récupérer beaucoup de scans de s'arrêter et de prévenir l'humain. La lecture suivie d'un registre entier est donc à décider avec lui.
+- **En pratique** : partir d'un acte ou d'une période précise, une vue à la fois, sans script ni agents en parallèle. Le règlement demande à un agent chargé de récupérer beaucoup de scans de s'arrêter et de prévenir l'humain. Ne pas parcourir un registre entier à la suite. Pour l'image d'un acte précis, le § 7 n'est pas clair, car il vise aussi les téléchargements automatisés : l'agent demande à l'humain de [choisir](sources.md#quand-les-conditions-limitent-les-outils-automatiques) entre la télécharger lui-même et accepter le risque.
+- **Avis du site** : la page d'accueil contient un avis plus strict pour les outils automatisés : en cas de doute, demander à la fondation.
 - **Accès** : sans compte, un quota de pages par jour.
 - **Images** : elles portent l'e-mail du compte en filigrane. Y penser avant de les partager.
 - **Lire** : les années du titre ne correspondent pas toujours au contenu.
