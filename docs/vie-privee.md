@@ -26,5 +26,6 @@ Un arbre parle aussi de gens qui n'ont rien demandé. Par défaut, rien ne sort 
 2. Inventez les exemples et dites qu'ils sont fictifs.
 3. Depuis le projet privé, cherchez automatiquement vos noms et lieux réels dans le dépôt public. Ne copiez pas cette liste dans le dépôt public.
    - Affichez le nombre de noms et de lieux chargés. Dans le projet d'origine, une première recherche répondait « rien trouvé » parce qu'elle lisait la famille fictive au lieu des vraies données.
-   - Testez la recherche avant de vous y fier : glissez un vrai nom dans une copie jetable, hors du dépôt public, et vérifiez qu'il est trouvé. Supprimez ensuite la copie. Ce test est une proposition.
+   - Testez la recherche avant de vous y fier : glissez un vrai nom dans une copie jetable, hors du dépôt public, et vérifiez qu'il est trouvé. Glissez aussi un lieu, une cote, une variante d'accents et un nom de fichier, ainsi qu'une phrase témoin sans vrai nom, qui ne doit rien déclencher. Supprimez ensuite la copie. Dans le projet d'origine, ce test a montré que la recherche ne voyait ni les cotes courtes ni les numéros de registre.
+   - Aucune recherche de mots ne trouve une anecdote racontée sans nom : elle ne remplace pas votre relecture.
 4. Relisez vous-même avant de pousser. Une page publiée peut être copiée avant que vous ne la retiriez.

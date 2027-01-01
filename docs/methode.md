@@ -49,7 +49,7 @@ C'est à vous de choisir. L'agent pose la question une fois, avant d'enregistrer
 
 L'agent redemande pour un document sensible ou récent, ou si les conditions du site ne sont pas claires. Si elles interdisent la copie, il garde la référence seule et vous le signale.
 
-Le projet d'origine gardait une copie de chaque acte, après avoir dû rouvrir des images non enregistrées. Le choix proposé ici est un ajout, pas encore éprouvé.
+Le projet d'origine demandait de garder une copie de chaque acte lu, après avoir dû rouvrir des images non enregistrées. Le choix proposé ici est un ajout, pas encore éprouvé.
 
 ## Lire et transcrire
 
