@@ -156,14 +156,16 @@ function plausibility(data) {
     if (longest < 0) warnings.push(`${who} : mort avant sa naissance`);
     if (shortest > 105) warnings.push(`${who} : plus de 105 ans à son décès`);
     for (const e of p.events || []) {
+      const spouse = e.type === 'marriage' && persons.get(e.spouse);
+      if (spouse && !(spouse.events || []).some((x) => x.type === 'marriage' && x.spouse === p.id)) {
+        warnings.push(`${who}, ${TYPES.marriage} ${e.date || 'sans date'} : pas de mariage réciproque chez ${spouse.id} ${spouse.surname} ${spouse.given}`);
+      }
       if (!e.date || ['birth', 'baptism', 'death', 'burial'].includes(e.type)) continue;
       const when = span(e.date), age = gap(birth, when), label = `${who}, ${TYPES[e.type]} ${e.date}`;
       if (age[1] < 0) warnings.push(`${label} : avant sa naissance`);
       else if (e.type === 'marriage' && age[1] < 15) warnings.push(`${label} : marié avant 15 ans`);
       if (e.type === 'marriage' && age[0] > 75) warnings.push(`${label} : marié après 75 ans`);
       if (gap(death, when)[0] > 0) warnings.push(`${label} : après son décès`);
-      const spouse = e.type === 'marriage' && persons.get(e.spouse);
-      if (spouse && !(spouse.events || []).some((x) => x.type === 'marriage' && x.spouse === p.id)) warnings.push(`${label} : absent chez ${spouse.id} ${spouse.surname} ${spouse.given}`);
     }
     for (const [role, name, young, old, late] of [['father', 'père', 15, 75, 0.85], ['mother', 'mère', 14, 50, 0]]) {
       const parent = persons.get(p[role]?.id);
@@ -176,16 +178,21 @@ function plausibility(data) {
   }
 
   // Same name and compatible birth dates: maybe one person entered twice. Undated births are skipped, to avoid noise.
+  // A baptism may follow the birth by up to 3 months: longer would start to catch the next child of the same name.
+  const BAPTISM_DELAY = 0.25;
   const namesakes = new Map();
   for (const p of data.persons) {
     const { birth } = life(p);
     if (!p.surname || !p.given || !birth.every(Number.isFinite)) continue;
     const key = plain(`${p.surname}|${p.given}`);
     const others = namesakes.get(key) || [];
+    const baptism = merged(p, ['birth'])[1] === Infinity;
     for (const o of others) {
-      if (birth[0] < o.birth[1] && o.birth[0] < birth[1]) warnings.push(`${o.id} et ${p.id} ${p.surname} ${p.given} : même nom et naissance compatible, doublon possible`);
+      const end = (x, y) => x.birth[1] + (!x.baptism && y.baptism ? BAPTISM_DELAY : 0);
+      const me = { birth, baptism };
+      if (birth[0] < end(o, me) && o.birth[0] < end(me, o)) warnings.push(`${o.id} et ${p.id} ${p.surname} ${p.given} : même nom et naissance compatible, doublon possible`);
     }
-    namesakes.set(key, [...others, { id: p.id, birth }]);
+    namesakes.set(key, [...others, { id: p.id, birth, baptism }]);
   }
   return warnings;
 }
