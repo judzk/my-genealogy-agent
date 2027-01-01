@@ -1,0 +1,18 @@
+# Private by default. In a PRIVATE repository you may remove the next lines
+# to version your data and documents.
+# This does NOT make the repository shareable: docs/etat.md, docs/pistes.md,
+# docs/ou-chercher.md, docs/courriers.md, docs/erreurs.md, A-FAIRE.md and your
+# site skills will contain real names or places too.
+/donnees.js
+/docs/ancetres.md
+/docs/sources.md
+/edits/
+/Sources/*
+!/Sources/_A-trier/
+/Sources/_A-trier/*
+!/Sources/_A-trier/.gitkeep
+
+/sauvegardes/
+/.claude/settings.local.json
+.DS_Store
+Thumbs.db

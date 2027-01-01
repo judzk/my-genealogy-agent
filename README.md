@@ -1,2 +1,41 @@
 # my-genealogy-agent
-My tools and learnings for genealogy research with Ai agents.
+
+My tools and learnings for genealogy research with AI agents. *(Documentation in French.)*
+
+Une méthode pour faire sa généalogie avec un agent IA comme Claude Code, sans laisser l'agent inventer des ancêtres. Ce dépôt contient la méthode, les erreurs qui l'ont construite et un modèle de projet à copier.
+
+> [!WARNING]
+> **Votre dépôt de travail doit rester privé.** Il contiendra des données sur votre famille, y compris des personnes vivantes. Copiez le dossier `template/` dans un nouveau dépôt privé ; ne travaillez pas dans un fork public. Voir [Vie privée](docs/vie-privee.md).
+
+## L'idée
+
+Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, avec la même assurance, une filiation fausse mais plausible. La méthode repose donc sur quatre principes :
+
+1. **Chaque affirmation porte sa preuve.** Un nom, une date ou un lien de parenté a son propre niveau (prouvé, témoignage, hypothèse) et ses sources.
+2. **Un script contrôle les règles importantes.** Une consigne écrite s'oublie ; un contrôle qui échoue se voit.
+3. **Les recherches vides sont notées**, pour ne pas les refaire.
+4. **L'humain garde la main** sur les connexions, les conditions d'utilisation, les courriers, les sujets délicats et toute publication.
+
+## Par où commencer
+
+| Document | Contenu |
+|---|---|
+| [Démarrer](docs/demarrer.md) | Installer le modèle et mener une première session |
+| [Méthode](docs/methode.md) | De la question à la conclusion : preuves, lecture, homonymes, relecture |
+| [Enseignements](docs/enseignements.md) | Les erreurs rencontrées, ce qui marche, ce qui marche moins bien |
+| [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
+| [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
+| [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de neuf sites déjà essayés, et un non évalué |
+| [Vie privée](docs/vie-privee.md) | Ce qu'il ne faut pas publier, et comment vérifier |
+| [`template/`](template/) | Le projet à copier : consignes, skills, sous-agent, scripts, fiches de suivi |
+
+## Limites
+
+- La méthode vient d'un seul projet, surtout sur des sources françaises. Ce n'est pas une norme généalogique.
+- Aucun paléographe n'a contrôlé les lectures faites avec elle.
+- Il n'y a ni import ni export GEDCOM, ni affichage graphique de l'arbre.
+- Les noms et les actes donnés en exemple sont fictifs.
+
+## Licence
+
+[Apache 2.0](LICENSE)

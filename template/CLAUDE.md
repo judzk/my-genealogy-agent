@@ -1,0 +1,85 @@
+# Généalogie familiale
+
+Ce fichier contient les règles. L'état de l'arbre est dans `docs/etat.md`.
+
+## Début de session
+
+Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis regarder `Sources/_A-trier/`.
+
+## Preuve
+
+- Aucun fait sans source : un document précis, ou un témoignage (qui, quand).
+- Trois niveaux : prouvé (acte), témoignage, hypothèse. Le niveau porte sur chaque affirmation, pas sur la personne.
+- Une ressemblance de nom ou de lieu reste une hypothèse.
+- Un arbre en ligne est une piste, jamais une preuve. Remonter à l'acte.
+- Deux sources se contredisent : garder les deux versions et prévenir l'humain.
+- Ne jamais annoncer plus que ce qui a été réellement ouvert et lu.
+- Chercher dans `donnees.js` avant d'annoncer une découverte : le fait y est peut-être déjà.
+
+## Lecture
+
+- Lire l'acte entier : corps, marge, signatures, vue suivante.
+- Transcrire depuis l'image, avec `[illisible]` ou `[incertain : lecture 1 / lecture 2]`.
+- Contrôler les noms propres avec les signatures, la marge et un second acte.
+- Femmes sous leur nom de naissance ; garder les variantes d'orthographe.
+
+## Méthode
+
+- Une question précise à la fois, une génération à la fois, en partant du présent.
+- Par couple : mariage, puis naissances, puis décès.
+- Consulter « Déjà cherché » avant toute recherche. Y noter aussi les recherches vides.
+- Enregistrer un acte avant d'ouvrir le suivant, avec son image si le choix de copie le prévoit (skill `enregistrer-acte`).
+- Numérique d'abord, courriers ensuite.
+- Piste bloquée : la noter et passer à la suivante.
+- Après une dizaine d'actes : relecture à l'aveugle (procédure dans le skill `bilan`).
+- Fin de session : skill `bilan`.
+
+## Copie des documents
+
+**Choix : à définir** (copie locale / référence seule / au cas par cas)
+
+- Tant que le choix est « à définir », le demander à l'humain avant d'enregistrer le premier document, puis remplacer la ligne ci-dessus par sa réponse.
+- **Copie locale** : image, référence et transcription.
+- **Référence seule** : dépôt, cote, vue, lien stable et transcription, sans image.
+- **Au cas par cas** : demander pour chaque site ou type de document, et noter la réponse dans le skill du site.
+- Quel que soit le choix, redemander pour un document sensible ou récent, ou si les conditions du site ne sont pas claires.
+- Si le site interdit la copie : garder la référence seule et le signaler.
+
+## Garder ou non une information
+
+| Situation | Décision |
+|---|---|
+| Identité établie | Garder, avec source et transcription |
+| Identité probable, homonyme possible | Hypothèse, en disant ce qui manque |
+| Contredit l'arbre | Garder les deux versions et prévenir |
+| Contexte (village, métier, régiment) | Garder s'il éclaire une personne précise à une date précise |
+| Recherche vide, homonyme écarté | Une ligne dans « Déjà cherché » |
+
+## Limites
+
+- Connexion, conditions à accepter, page anti-robot : s'arrêter et demander à l'humain. Lire un bandeau avant de le fermer.
+- Ne jamais contourner un blocage ni se faire passer pour autre chose.
+- Une vue à la fois ; ne pas aspirer un registre.
+- Ne jamais modifier ni supprimer un original.
+- Préparer les courriers dans `docs/courriers.md` ; l'humain relit et envoie.
+
+## Vie privée
+
+- Ne rien publier en ligne. Aucune personne vivante sur un site externe sans accord.
+- Sujet délicat : le dire à l'humain et attendre son accord avant de l'écrire.
+- Ne pas garder : dossiers médicaux, vivants hors de la famille, anecdotes sans source.
+
+## Sous-agents
+
+- Une question indépendante chacun. Ils n'écrivent rien dans le projet.
+- Leur donner les variantes du nom, ce qui est déjà cherché, le skill du site et ces règles.
+- Rouvrir soi-même chaque source trouvée avant de la garder.
+- Un seul agent à la fois dans le navigateur, et un seul par site qui limite les requêtes.
+- Une seule session écrit les données.
+
+## Fichiers
+
+- `donnees.js` : seule source de données. La modifier avec `node tools/apply.mjs edits/<modification>.mjs`, qui contrôle et restaure en cas d'erreur.
+- `docs/ancetres.md` et `docs/sources.md` : générés, ne jamais les modifier à la main.
+- Images : `AAAA-MM-JJ Type d'acte - NOM Prénom - Lieu.jpg`, avec `00` pour une partie inconnue de la date.
+- Numérotation Sosa : père de N = 2N, mère = 2N+1.
