@@ -47,6 +47,10 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - Le skill du site le plus utilisé est devenu un index de registres. Le modèle sépare le mode d'emploi (skill) des repères (`docs/ou-chercher.md`) ; c'est aussi une proposition non éprouvée.
 - Un seul navigateur partagé empêche les recherches en parallèle.
 
+## À l'essai
+
+- **Noter au fil de l'eau ce qui mérite d'être partagé.** Le projet privé tient un fichier d'améliorations de méthode et d'outils, écrites sans donnée familiale dès le départ, au lieu de tout nettoyer à la fin. C'est une pratique nouvelle, pas encore éprouvée. Le fichier reste privé, et chaque ajout est relu avant publication.
+
 ## Les limites des agents
 
 - Sur les écritures anciennes, la lecture est utile mais faillible, surtout pour les noms propres, les jours et les pages abîmées.

@@ -25,4 +25,6 @@ Un arbre parle aussi de gens qui n'ont rien demandé. Par défaut, rien ne sort 
 1. Partez d'un dépôt vide. Réécrivez les textes. Pour le code, nettoyez une copie, puis contrôlez-la.
 2. Inventez les exemples et dites qu'ils sont fictifs.
 3. Depuis le projet privé, cherchez automatiquement vos noms et lieux réels dans le dépôt public. Ne copiez pas cette liste dans le dépôt public.
+   - Affichez le nombre de noms et de lieux chargés. Dans le projet d'origine, une première recherche répondait « rien trouvé » parce qu'elle lisait la famille fictive au lieu des vraies données.
+   - Testez la recherche avant de vous y fier : glissez un vrai nom dans une copie jetable, hors du dépôt public, et vérifiez qu'il est trouvé. Supprimez ensuite la copie. Ce test est une proposition.
 4. Relisez vous-même avant de pousser. Une page publiée peut être copiée avant que vous ne la retiriez.
