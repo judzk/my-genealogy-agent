@@ -17,7 +17,7 @@ Une affirmation sans niveau ou sans source, un fait « prouvé » sans acte, un 
 
 Il **signale sans bloquer** les invraisemblances, comme une mort avant la naissance ou un parent trop jeune, un mariage enregistré chez un seul des deux époux, et les doublons possibles (même nom, naissances compatibles, ou baptême dans les trois mois qui suivent la naissance) : un acte peut surprendre et être vrai. Sans date de décès, il se sert de l'inhumation.
 
-Il vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Un mariage dont le conjoint n'est pas renseigné (`spouse`) n'est pas contrôlé chez l'autre époux.
+Il vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Un mariage dont le conjoint n'est pas renseigné (`spouse`) n'est pas contrôlé chez l'autre époux. Les doublons ne sont cherchés qu'entre des fiches qui ont une naissance ou un baptême daté : sans date, l'absence d'avertissement ne prouve rien.
 
 ## Modifier les données
 
