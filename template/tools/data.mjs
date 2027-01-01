@@ -14,6 +14,9 @@ const TYPES = {
 };
 const DATE = /^[~<>]?\d{4}(-\d{2}(-\d{2})?)?$/;
 
+// Lower case without accents, to compare texts.
+const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 function load() {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(dataFile, 'utf8'), context);
@@ -139,7 +142,9 @@ function plausibility(data) {
   };
   const life = (p) => {
     const birth = merged(p, ['birth']);
-    return { birth: birth[1] === Infinity ? merged(p, ['baptism']) : birth, death: merged(p, ['death']) };
+    const dated = (type) => (p.events || []).some((e) => e.type === type && e.date);
+    // Parish registers often give the baptism and the burial only.
+    return { birth: birth[1] === Infinity ? merged(p, ['baptism']) : birth, death: merged(p, [dated('death') ? 'death' : 'burial']) };
   };
   // Shortest and longest possible time from a to b.
   const gap = (a, b) => [b[0] - a[1], b[1] - a[0]];
@@ -151,6 +156,10 @@ function plausibility(data) {
     if (longest < 0) warnings.push(`${who} : mort avant sa naissance`);
     if (shortest > 105) warnings.push(`${who} : plus de 105 ans à son décès`);
     for (const e of p.events || []) {
+      const spouse = e.type === 'marriage' && persons.get(e.spouse);
+      if (spouse && !(spouse.events || []).some((x) => x.type === 'marriage' && x.spouse === p.id)) {
+        warnings.push(`${who}, ${TYPES.marriage} ${e.date || 'sans date'} : pas de mariage réciproque chez ${spouse.id} ${spouse.surname} ${spouse.given}`);
+      }
       if (!e.date || ['birth', 'baptism', 'death', 'burial'].includes(e.type)) continue;
       const when = span(e.date), age = gap(birth, when), label = `${who}, ${TYPES[e.type]} ${e.date}`;
       if (age[1] < 0) warnings.push(`${label} : avant sa naissance`);
@@ -166,6 +175,24 @@ function plausibility(data) {
       if (age[0] > old) warnings.push(`${label} trop âgé(e) (plus de ${old} ans)`);
       if (gap(other.death, birth)[0] > late) warnings.push(`${label} mort(e) avant la naissance`);
     }
+  }
+
+  // Same name and compatible birth dates: maybe one person entered twice. Undated births are skipped, to avoid noise.
+  // A baptism may follow the birth by up to 3 months: longer would start to catch the next child of the same name.
+  const BAPTISM_DELAY = 0.25;
+  const namesakes = new Map();
+  for (const p of data.persons) {
+    const { birth } = life(p);
+    if (!p.surname || !p.given || !birth.every(Number.isFinite)) continue;
+    const key = plain(`${p.surname}|${p.given}`);
+    const others = namesakes.get(key) || [];
+    const baptism = merged(p, ['birth'])[1] === Infinity;
+    for (const o of others) {
+      const end = (x, y) => x.birth[1] + (!x.baptism && y.baptism ? BAPTISM_DELAY : 0);
+      const me = { birth, baptism };
+      if (birth[0] < end(o, me) && o.birth[0] < end(me, o)) warnings.push(`${o.id} et ${p.id} ${p.surname} ${p.given} : même nom et naissance compatible, doublon possible`);
+    }
+    namesakes.set(key, [...others, { id: p.id, birth, baptism }]);
   }
   return warnings;
 }
@@ -214,7 +241,6 @@ function docs(data) {
 
 // Lists the registers already used, with their link, so that a known one is never searched again.
 function registers(data, text = '') {
-  const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const rows = new Map();
   for (const s of data.sources) {
     if (s.kind !== 'record' || !s.url || !s.callNumber) continue;

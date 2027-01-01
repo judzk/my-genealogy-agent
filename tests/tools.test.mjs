@@ -57,6 +57,55 @@ test('an implausible date is a warning, not an error', (t) => {
   assert.match(result.stdout, /mort avant sa naissance/);
 });
 
+test('a burial is used when there is no death date', (t) => {
+  const { edit } = project(t);
+  const result = edit("event('I1', { type: 'burial', date: '1840', sources: ['S1'] });");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /mort avant sa naissance/);
+});
+
+test('a marriage missing on one side is a warning', (t) => {
+  const { run, edit } = project(t);
+  assert.doesNotMatch(run('data.mjs', 'check').stdout, /réciproque/);
+  const result = edit("P('I3').events = [];");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /I2 MODÈLE Paul, Mariage ~1848 : pas de mariage réciproque chez I3/);
+});
+
+test('an undated marriage missing on one side is a warning too', (t) => {
+  const { edit } = project(t);
+  const result = edit("P('I3').events = []; delete P('I2').events[0].date;");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /I2 MODÈLE Paul, Mariage sans date : pas de mariage réciproque chez I3/);
+});
+
+test('a birth and a baptism a few days apart may be the same person', (t) => {
+  for (const [date, expected] of [['1850-03-13', true], ['1850-03-20', true], ['1850-03-01', false], ['1850-12-20', false]]) {
+    const { edit } = project(t);
+    const result = edit(`const id = addPerson({ surname: 'MODÈLE', given: 'Jean', sex: 'M', nameSources: ['S1'] });
+      event(id, { type: 'baptism', date: '${date}', sources: ['S1'] });`);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(/doublon possible/.test(result.stdout), expected, date);
+  }
+});
+
+test('the baptism delay applies whichever person comes first', (t) => {
+  const { edit } = project(t);
+  const result = edit(`P('I1').events[0].type = 'baptism';
+    const id = addPerson({ surname: 'MODÈLE', given: 'Jean', sex: 'M', nameSources: ['S1'] });
+    event(id, { type: 'birth', date: '1850-03-02', sources: ['S1'] });`);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /doublon possible/);
+});
+
+test('a possible duplicate is a warning, a namesake born later is not', (t) => {
+  const { edit } = project(t);
+  const add = (date) => edit(`const id = addPerson({ surname: 'Modele', given: 'Jean', sex: 'M', nameSources: ['S1'] });
+    event(id, { type: 'baptism', date: '${date}', sources: ['S1'] });`);
+  assert.doesNotMatch(add('1853-05-02').stdout, /doublon/);
+  assert.match(add('~1851').stdout, /I1 et I5 Modele Jean : même nom et naissance compatible/);
+});
+
 test('the blind review list hides names', (t) => {
   const { root, run, edit } = project(t);
   const file = 'Sources/1850-03-12 Acte de naissance - MODÈLE Jean - Villefictive.jpg';

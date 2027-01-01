@@ -1,6 +1,6 @@
 # Outils
 
-Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont été testés sous Windows avec Node 24 seulement.
+Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont été testés sous Windows avec Node 24 et sous macOS avec Node 26.
 
 | Commande | Rôle |
 |---|---|
@@ -15,9 +15,9 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 
 Une affirmation sans niveau ou sans source, un fait « prouvé » sans acte, un témoignage appuyé sur une simple piste, une filiation incohérente avec la numérotation, un identifiant en double, une date mal formée, une image absente, une référence vers une personne, une source ou un lieu inconnus, un lieu sans coordonnées, une personne vivante dans `highlights`.
 
-Il **signale sans bloquer** les invraisemblances, comme une mort avant la naissance ou un parent trop jeune : un acte peut surprendre et être vrai.
+Il **signale sans bloquer** les invraisemblances, comme une mort avant la naissance ou un parent trop jeune, un mariage enregistré chez un seul des deux époux, et les doublons possibles (même nom, naissances compatibles, ou baptême dans les trois mois qui suivent la naissance) : un acte peut surprendre et être vrai. Sans date de décès, il se sert de l'inhumation.
 
-Il vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Il ne vérifie pas non plus qu'un mariage est enregistré chez les deux époux.
+Il vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Un mariage dont le conjoint n'est pas renseigné (`spouse`) n'est pas contrôlé chez l'autre époux.
 
 ## Modifier les données
 
