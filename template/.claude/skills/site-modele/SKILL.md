@@ -16,6 +16,8 @@ Copier ce dossier, le renommer, remplir la description et retirer `disable-model
 
 Compte, conditions d'utilisation, limites de requêtes, ce qui revient à l'humain. Copie des images : autorisée, interdite ou à demander, et décision de l'humain.
 
+Outils automatiques : ce que disent les conditions (lien, version), choix de l'humain (les suivre strictement / accepter le risque) et date.
+
 ## Recherche la plus rapide
 
 ## Lire et citer

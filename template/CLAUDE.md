@@ -11,6 +11,8 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 - Aucun fait sans source : un document précis, ou un témoignage (qui, quand).
 - Trois niveaux : prouvé (acte), témoignage, hypothèse. Le niveau porte sur chaque affirmation, pas sur la personne.
 - Une ressemblance de nom ou de lieu reste une hypothèse.
+- Pour chaque conclusion, écrire ce qui ne colle pas ; pour une hypothèse, l'acte qui permettrait de trancher.
+- Une lignée vaut son lien le plus faible : ne pas présenter comme sûr un ancêtre situé au-dessus d'une filiation hypothétique.
 - Un arbre en ligne est une piste, jamais une preuve. Remonter à l'acte.
 - Deux sources se contredisent : garder les deux versions et prévenir l'humain.
 - Ne jamais annoncer plus que ce qui a été réellement ouvert et lu.
@@ -20,6 +22,7 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 
 - Lire l'acte entier : corps, marge, signatures, vue suivante.
 - Transcrire depuis l'image, avec `[illisible]` ou `[incertain : lecture 1 / lecture 2]`.
+- Nom attendu déjà connu : transcrire d'abord, comparer ensuite.
 - Contrôler les noms propres avec les signatures, la marge et un second acte.
 - Femmes sous leur nom de naissance ; garder les variantes d'orthographe.
 
@@ -27,7 +30,10 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 
 - Une question précise à la fois, une génération à la fois, en partant du présent.
 - Par couple : mariage, puis naissances, puis décès.
-- Consulter « Déjà cherché » avant toute recherche. Y noter aussi les recherches vides.
+- Consulter « Déjà cherché » avant toute recherche. Y noter aussi les recherches vides, en disant laquelle : lu en entier, lu en partie, pas en ligne, accès restreint, erreur du site.
+- Avant d'écrire « rien » pour un moteur de recherche, refaire une recherche dont le résultat est connu.
+- Acte introuvable : chercher ceux des frères et sœurs.
+- Question à la famille : la poser avant de montrer un nom, une légende ou une réponse possible. Un nom reconnu ensuite est un souvenir suggéré : le noter comme tel.
 - Enregistrer un acte avant d'ouvrir le suivant, avec son image si le choix de copie le prévoit (skill `enregistrer-acte`).
 - Numérique d'abord, courriers ensuite.
 - Piste bloquée : la noter et passer à la suivante.
@@ -50,7 +56,7 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 | Situation | Décision |
 |---|---|
 | Identité établie | Garder, avec source et transcription |
-| Identité probable, homonyme possible | Hypothèse, en disant ce qui manque |
+| Identité probable, homonyme possible | Hypothèse, en disant ce qui ne colle pas et quel acte permettrait de trancher |
 | Contredit l'arbre | Garder les deux versions et prévenir |
 | Contexte (village, métier, régiment) | Garder s'il éclaire une personne précise à une date précise |
 | Recherche vide, homonyme écarté | Une ligne dans « Déjà cherché » |
@@ -58,6 +64,8 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 ## Limites
 
 - Connexion, conditions à accepter, page anti-robot : s'arrêter et demander à l'humain. Lire un bandeau avant de le fermer.
+- Conditions qui limitent les outils automatiques : les résumer, puis demander à l'humain de choisir entre les suivre strictement et accepter le risque (perdre l'accès au site, par exemple). Noter le choix et la date dans le skill du site ; ne pas reposer la question, sauf si les conditions changent.
+- Ce choix ne couvre ni la publication du contenu, ni le contournement d'une protection ou d'un anti-robot, ni l'aspiration d'un registre.
 - Ne jamais contourner un blocage ni se faire passer pour autre chose.
 - Une vue à la fois ; ne pas aspirer un registre.
 - Ne jamais modifier ni supprimer un original.

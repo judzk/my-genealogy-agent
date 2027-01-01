@@ -18,7 +18,7 @@ Ranger chaque leçon à **un seul** endroit :
 Puis :
 
 1. Mettre à jour `docs/etat.md`, `docs/pistes.md` et `A-FAIRE.md`.
-2. Vérifier que les recherches vides sont notées.
+2. Vérifier que les recherches vides sont notées, avec leur sorte (lu en entier, lu en partie, pas en ligne, accès restreint, erreur du site).
 3. Dire à l'humain ce qui est prouvé, ce qui reste une hypothèse et ce qu'il doit décider.
 
 ## Relecture à l'aveugle

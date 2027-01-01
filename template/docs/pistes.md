@@ -7,7 +7,7 @@
 
 ## Déjà cherché
 
-Y compris les recherches vides et les homonymes écartés.
+Y compris les recherches vides et les homonymes écartés. Pour une recherche vide, préciser : lu en entier, lu en partie, pas en ligne, accès restreint ou erreur du site.
 
 | Date | Recherche | Où (fonds, années, variantes essayées) | Résultat |
 |---|---|---|---|

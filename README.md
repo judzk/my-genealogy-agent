@@ -21,6 +21,7 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 | Document | Contenu |
 |---|---|
 | [Démarrer](docs/demarrer.md) | Installer le modèle et mener une première session |
+| [Version courte](docs/version-courte.md) | Un texte à coller dans un assistant IA, sans rien installer |
 | [Méthode](docs/methode.md) | De la question à la conclusion : preuves, lecture, homonymes, relecture |
 | [Enseignements](docs/enseignements.md) | Les erreurs rencontrées, ce qui marche, ce qui marche moins bien |
 | [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
@@ -35,6 +36,10 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 - Aucun paléographe n'a contrôlé les lectures faites avec elle.
 - Il n'y a ni import ni export GEDCOM, ni affichage graphique de l'arbre.
 - Les noms et les actes donnés en exemple sont fictifs.
+
+## Inspirations
+
+Plusieurs idées viennent du projet [arbol-genealogico](https://github.com/zenekax/arbol-genealogico) (en espagnol, licence MIT), reprises avec nos mots : la lignée qui vaut son lien le plus faible, la question posée à la famille sans souffler de nom, la transcription avant la comparaison, ce qui ne colle pas et l'acte qui permettrait de trancher, les différentes sortes de recherche vide, les actes des frères et sœurs et la version à copier-coller.
 
 ## Licence
 
