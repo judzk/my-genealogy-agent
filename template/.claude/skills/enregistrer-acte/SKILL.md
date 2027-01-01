@@ -1,0 +1,25 @@
+---
+name: enregistrer-acte
+description: Lire, transcrire, citer et enregistrer un acte d'état civil ou paroissial. À utiliser dès qu'un acte est ouvert, avant de passer au suivant.
+---
+
+# Enregistrer un acte
+
+1. **Repérer** l'acte dans la page : début, fin, marge, suite éventuelle sur la vue suivante.
+2. **Transcrire** depuis l'image, en marquant les doutes. Écrire la date en lettres avant de la convertir.
+3. **Contrôler** les noms avec les signatures, la marge et un autre acte.
+4. **Vérifier l'identité.** Si l'acte ne nomme pas les parents ou ne donne pas l'âge exact, chercher un homonyme né à moins de cinq ans d'écart, dans la commune puis les voisines. Regarder aussi les actes postérieurs et les sépultures d'enfants. Second candidat possible ou tables non lues : hypothèse. Noter ce contrôle dans les remarques de la source.
+5. **Copier ou non l'image**, selon « Copie des documents » dans `CLAUDE.md`. Choix non défini, document sensible ou récent, conditions du site peu claires : demander à l'humain. Copie interdite : référence seule, et le signaler.
+   - Sans image : ne pas remplir `file`, soigner la cote, la vue et le lien, et écrire « Image non conservée » et la raison dans les remarques de la source.
+   - Avec image : si elle est assemblée à partir de plusieurs captures, la regarder en entier : aucune ligne ne doit manquer.
+6. **Saisir** avec `node tools/apply.mjs` la source (dépôt, cote, vue, lien stable, fichier, transcription), puis chaque affirmation avec son niveau et sa source. `check` ne rattrape pas ces oublis :
+   - chercher d'abord si la personne existe déjà ;
+   - un mariage s'enregistre chez les **deux** époux ;
+   - versions contradictoires : un événement par version ;
+   - personne vivante : écrire `living: true`.
+7. **Contrôler** : `node tools/data.mjs check`. Corriger les erreurs ; examiner les invraisemblances sans les effacer, car un acte peut surprendre et être vrai.
+8. **Régénérer** les documents : `node tools/data.mjs docs`.
+9. **Mettre à jour** `docs/pistes.md`.
+
+Si l'acte contredit l'arbre : garder les deux versions et prévenir l'humain.
+Si l'acte révèle un sujet délicat : prévenir l'humain avant de saisir.

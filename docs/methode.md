@@ -1,0 +1,104 @@
+# Méthode
+
+Tous les exemples sont fictifs.
+
+## Les niveaux de preuve
+
+| Niveau | Il faut | Exemple |
+|---|---|---|
+| **Prouvé** | Un acte ou un document précis | L'acte de mariage nomme les parents |
+| **Témoignage** | Une personne identifiée, une date | « Ma grand-mère m'a dit que… » |
+| **Hypothèse** | Un indice, et ce qui manque pour conclure | Même nom, même village, aucun lien explicite |
+
+Le niveau s'attache à **chaque affirmation**, pas à la personne. On peut avoir un décès prouvé, une naissance probable et un métier connu par témoignage pour le même individu.
+
+Un arbre en ligne est une piste, jamais une preuve : les arbres se recopient entre eux. Il faut remonter à l'acte.
+
+### Exemple
+
+L'acte de décès de Jean MODÈLE, à Villefictive, le dit fils de Paul MODÈLE et d'Anne EXEMPLE. La filiation est prouvée.
+
+On trouve aussi la naissance d'un Jean MODÈLE à Villefictive, mais rien ne la relie à cet acte, et un cousin du même nom est né deux ans plus tard. Cette naissance reste une hypothèse. On note les deux candidats et ce qui permettrait de trancher.
+
+## Le déroulé d'une recherche
+
+1. **Poser une question précise.** « Qui sont les parents de Jean MODÈLE ? », et non « cherche sur les MODÈLE ». Noter ce que la réponse débloque.
+2. **Regarder ce qui est déjà connu**, y compris les recherches vides.
+3. **Lire le skill du site** s'il existe.
+4. **Passer par les tables** annuelles ou décennales pour trouver la date, puis ouvrir l'acte. Une table ou une mention marginale est un indice, pas l'acte.
+5. **Lire l'acte entier** : corps, marge, signatures, vue suivante. Repérer d'abord sa place dans la page, pour ne pas transcrire son voisin.
+6. **Transcrire depuis l'image**, au moment de la lecture, jamais depuis des notes.
+7. **Écarter les homonymes** (voir plus bas).
+8. **Citer** : dépôt, cote, vue, lien stable, et image locale s'il y en a une.
+9. **Enregistrer tout de suite**, avec l'image si vous avez choisi d'en garder une copie, avant de passer à l'acte suivant. Puis lancer le contrôle.
+10. **Mettre à jour les pistes**, même quand on n'a rien trouvé.
+11. **Faire relire à l'aveugle** après une dizaine d'actes.
+12. **Faire le bilan.**
+
+Une piste bloquée se note, et on passe à la suivante. Le numérique d'abord, les courriers ensuite.
+
+## Garder une copie ou seulement la référence
+
+C'est à vous de choisir. L'agent pose la question une fois, avant d'enregistrer le premier document, et note la réponse dans `CLAUDE.md`.
+
+| Choix | Ce qui est gardé | À savoir |
+|---|---|---|
+| **Copie locale** (conseillé) | Image, référence, transcription | Permet de relire sans rouvrir le site, et la relecture à l'aveugle. Prend de la place et demande une sauvegarde |
+| **Référence seule** | Cote, vue, lien, transcription | Plus léger. Si le lien change, il faut rechercher l'acte. Pas de relecture à l'aveugle |
+| **Au cas par cas** | Selon le site ou le document | Plus de questions, mais plus de contrôle |
+
+L'agent redemande pour un document sensible ou récent, ou si les conditions du site ne sont pas claires. Si elles interdisent la copie, il garde la référence seule et vous le signale.
+
+Le projet d'origine demandait de garder une copie de chaque acte lu, après avoir dû rouvrir des images non enregistrées. Le choix proposé ici est un ajout, pas encore éprouvé.
+
+## Lire et transcrire
+
+- Transcrire fidèlement. Marquer `[illisible]` ou `[incertain : Modèle / Modelle]` dès la première lecture.
+- Contrôler chaque nom propre avec les signatures, la marge et, si possible, un second acte.
+- Écrire la date telle qu'elle est en toutes lettres avant de la convertir en chiffres.
+- Garder les variantes d'orthographe. Désigner les femmes par leur nom de naissance.
+- Ne jamais modifier l'original : travailler sur une copie.
+
+## Écarter les homonymes
+
+Si l'acte ne nomme pas les parents ou ne donne pas l'âge exact, chercher dans la commune, puis dans les voisines, une autre personne du même nom née à moins de cinq ans d'écart. Regarder aussi les actes postérieurs : un enfant mort jeune ne peut pas être votre ancêtre.
+
+Noter le contrôle. S'il reste un second candidat, ou si les tables n'ont pas été lues, on en reste à l'hypothèse.
+
+## Quand deux sources se contredisent
+
+Garder les deux versions, chacune avec sa source, et prévenir l'humain. L'acte le plus proche de l'événement est en général le plus fiable, mais les actes se trompent aussi, notamment sur les âges et les liens de parenté. L'agent ne choisit jamais en silence.
+
+## Garder ou non une information
+
+| Situation | Décision |
+|---|---|
+| Identité établie | Garder, avec source et transcription |
+| Identité probable, homonyme possible | Hypothèse, en disant ce qui manque |
+| Contredit l'arbre | Garder les deux versions et prévenir |
+| Contexte (village, métier, régiment) | Garder s'il éclaire une personne précise à une date précise |
+| Recherche vide, homonyme écarté | Une ligne dans « Déjà cherché » |
+
+## La relecture à l'aveugle
+
+1. Si vos images sont suivies par Git (ce n'est pas le cas par défaut dans le modèle), faire un commit, pour que l'état Git ne montre pas leur nom.
+2. Copier les images sous des noms neutres (`A01`, `A02`…) et garder la clé à part, avec [`blind.mjs`](outils.md).
+3. Un sous-agent transcrit sans connaître ni les noms attendus ni la première lecture.
+4. La session principale compare et rouvre l'image à chaque écart.
+5. Si l'image ne permet pas de trancher, écrire `[incertain]`.
+
+Ce n'est pas un contrôle indépendant complet : le relecteur est aussi une IA et peut partager les biais du premier lecteur.
+
+Dans le modèle, l'agent `relecteur` peut seulement lire des fichiers. Celui du projet d'origine pouvait aussi recadrer et agrandir les images, ce qui aide sur une écriture difficile. La version restreinte protège mieux l'aveugle, mais n'a pas été éprouvée.
+
+## Ce que l'humain ne vérifie pas
+
+Dans le projet d'origine, l'humain **ne valide pas chaque acte un par un**. Le contrôle repose sur le script, les croisements et la relecture à l'aveugle. Le script vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Pour une filiation importante, ouvrez l'image vous-même.
+
+## Travailler avec plusieurs agents
+
+- Donner à chaque sous-agent une question précise et indépendante, avec les variantes du nom, ce qui est déjà cherché, le skill du site et les règles.
+- Il rend un lien, une référence, une transcription, ses doutes et ses recherches vides. Il n'écrit rien dans le projet.
+- La session principale rouvre chaque source avant de la garder.
+- Un seul agent à la fois dans le navigateur, et un seul par site qui limite les requêtes.
+- Une seule session écrit les données. Les autres travaillent dans leur worktree, avec des numéros provisoires.

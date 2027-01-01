@@ -1,0 +1,45 @@
+# Sources
+
+Ces remarques viennent de l'usage, à un moment donné. Les accès et les conditions changent : **lisez les conditions de chaque site avant d'y faire travailler un agent, et arrêtez-vous si elles l'excluent.** Ce document n'est pas un avis juridique.
+
+## Services nationaux français
+
+| Service | Utile pour | À savoir |
+|---|---|---|
+| Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
+| FamilySearch | Registres numérisés et index | Compte gratuit. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
+| Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
+| RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes. Lire l'image, pas le texte automatique |
+| Archives nationales | Instruments de recherche | Certaines copies sont payantes |
+| Légifrance / Journal officiel | Textes officiels | Contrôle anti-robot sur les PDF : l'humain les télécharge |
+| Geneanet, Filae | Pistes | Remonter toujours à l'acte |
+| geo.api.gouv.fr | Coordonnées des communes | À préférer à la mémoire de l'agent |
+| [FranceArchives](https://francearchives.gouv.fr/article/37865/) | Débuter, trouver le bon service | Voir aussi la [liste de l'état civil numérisé](https://francearchives.gouv.fr/38170/) |
+
+Gallica n'a pas été évalué.
+
+## Archives départementales
+
+Il n'y a pas de portail unique : voir les [fiches des sites déjà essayés](archives-departementales.md). D'un site à l'autre, vous pouvez rencontrer une licence à accepter, un refus des robots ou une page de vérification. Dans tous ces cas, l'agent s'arrête et vous laisse décider. Ouvrir le site dans votre navigateur ne rend pas permis un usage que ses conditions interdisent.
+
+Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à des lacunes : registres détruits ou non numérisés.
+
+### Conseils valables sur la plupart des visionneuses
+
+- À la première ouverture, ne rien faire d'autre que regarder : des conditions ou une vérification peuvent s'afficher. Fermer un bandeau peut valoir acceptation.
+- Passer par la table annuelle, sinon la table décennale, puis l'acte.
+- Le numéro de vue diffère souvent du numéro d'image. Vérifier le décalage sur un acte connu.
+- Attendre le chargement complet avant de capturer, puis vérifier que l'acte est entier. Un acte peut commencer sur une page et finir sur la suivante.
+- Si une recherche ne donne rien, essayer moins de filtres : commune seule, puis années. Vérifier aussi que les anciens filtres sont bien effacés et qu'il n'y a pas de page suivante.
+- Noter la cote, la vue et le lien stable quand il existe. Sinon, noter de quoi retrouver l'acte à la main.
+- Une vue vide ou une erreur du serveur : attendre et réessayer plus tard, sans insister.
+- Une lacune annoncée n'est pas toujours exacte, et une collection communale peut la combler.
+- Mariage introuvable : lire les publications dans la commune de l'autre époux.
+
+Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni](../template/.claude/skills/site-modele/SKILL.md).
+
+## Ce qui est consultable
+
+En France, l'accès direct aux actes de naissance et de mariage de moins de 75 ans est restreint ([CNIL](https://cnil.fr/fr/les-fichiers-detat-civil)). D'après les notes du projet, ce délai peut être ramené à 25 ans après le décès de la personne, et les actes de décès sont communicables sans délai. Ces deux derniers points n'ont pas été vérifiés dans le texte officiel : consultez la règle en vigueur sur Légifrance ou auprès du service d'archives.
+
+« Communicable » ne veut pas dire « en ligne » : il faut parfois écrire ou se déplacer.
